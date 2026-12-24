@@ -3,7 +3,7 @@
 Does the NFL Scouting Combine measure repeatable movement skills or drill-specific tricks?
 
 - **Kaggle Competition:** https://www.kaggle.com/competitions/nfl-big-data-bowl-2027
-- **Public Kaggle Notebook:** KAGGLE_NOTEBOOK_LINK
+- **Public Kaggle Notebook:** https://www.kaggle.com/code/bambangbayuaji/movement-vocabulary-nfl-big-data-bowl-2027
 - **Writeup:** `docs/KAGGLE_WRITEUP.md`
 - **Reproducible Notebook:** `notebooks/movement_vocabulary_bdb2027.ipynb`
 - **Figures (300 DPI):** `figures/` and `docs/`
