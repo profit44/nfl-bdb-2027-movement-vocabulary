@@ -1,0 +1,260 @@
+{
+ "fig2": {
+  "n_points": 235,
+  "n_transferable": 27,
+  "n_indy_only": 36
+ },
+ "fig3_players": [
+  {
+   "name": "YaYa Diaby",
+   "position": "DL",
+   "skill": "launch",
+   "combine_z": 0.4503832941161285,
+   "game": 4.7369141195571025
+  },
+  {
+   "name": "Arian Smith",
+   "position": "WR",
+   "skill": "top_speed",
+   "combine_z": 1.0767625073620752,
+   "game": 8.62113794519459
+  }
+ ],
+ "fig5_picks": {
+  "WR": {
+   "gems": [
+    {
+     "display_name": "Derius Davis",
+     "draft_year": 2023,
+     "draft_overall_pick": 125,
+     "resid_z": 3.8525237970305364,
+     "indy_pct": 58.64197530864198,
+     "mv_comp": -0.1955700793637743
+    },
+    {
+     "display_name": "Tahj Washington",
+     "draft_year": 2024,
+     "draft_overall_pick": 241,
+     "resid_z": 1.6320657246182873,
+     "indy_pct": 9.876543209876543,
+     "mv_comp": -0.3416987125551773
+    },
+    {
+     "display_name": "Malik Washington",
+     "draft_year": 2024,
+     "draft_overall_pick": 184,
+     "resid_z": 1.513228338745535,
+     "indy_pct": 53.70370370370371,
+     "mv_comp": -0.30730634625625863
+    }
+   ],
+   "warriors": [
+    {
+     "display_name": "KeAndre Lambert-Smith",
+     "draft_year": 2025,
+     "draft_overall_pick": 158,
+     "resid_z": -1.4846667024246745,
+     "indy_pct": 87.65432098765432,
+     "mv_comp": 1.008013752628452
+    },
+    {
+     "display_name": "Isaac TeSlaa",
+     "draft_year": 2025,
+     "draft_overall_pick": 70,
+     "resid_z": -1.0462621812218647,
+     "indy_pct": 100.0,
+     "mv_comp": 0.314751184158866
+    }
+   ]
+  },
+  "TE": {
+   "gems": [
+    {
+     "display_name": "Tanner McLachlan",
+     "draft_year": 2024,
+     "draft_overall_pick": 194,
+     "resid_z": 1.908616082239346,
+     "indy_pct": 40.32258064516129,
+     "mv_comp": 0.266431690402315
+    },
+    {
+     "display_name": "Josh Whyle",
+     "draft_year": 2023,
+     "draft_overall_pick": 147,
+     "resid_z": 1.1629443435442766,
+     "indy_pct": 48.38709677419355,
+     "mv_comp": 0.2797719730951491
+    },
+    {
+     "display_name": "A.J. Barner",
+     "draft_year": 2024,
+     "draft_overall_pick": 121,
+     "resid_z": 1.146066738416138,
+     "indy_pct": 32.25806451612903,
+     "mv_comp": -0.2510852100441651
+    }
+   ],
+   "warriors": [
+    {
+     "display_name": "Jaheim Bell",
+     "draft_year": 2024,
+     "draft_overall_pick": 231,
+     "resid_z": -1.9770264622683766,
+     "indy_pct": 77.41935483870968,
+     "mv_comp": 0.3057215844742543
+    },
+    {
+     "display_name": "Terrance Ferguson",
+     "draft_year": 2025,
+     "draft_overall_pick": 46,
+     "resid_z": -1.7302600208485737,
+     "indy_pct": 82.25806451612904,
+     "mv_comp": 0.06438719607602451
+    }
+   ]
+  },
+  "DB": {
+   "gems": [
+    {
+     "display_name": "Calen Bullock",
+     "draft_year": 2024,
+     "draft_overall_pick": 78,
+     "resid_z": 1.8494075577597238,
+     "indy_pct": 45.90163934426229,
+     "mv_comp": 0.005466577114843034
+    },
+    {
+     "display_name": "Kamari Lassiter",
+     "draft_year": 2024,
+     "draft_overall_pick": 42,
+     "resid_z": 1.4906522573601992,
+     "indy_pct": 13.524590163934427,
+     "mv_comp": 0.23141520574422136
+    },
+    {
+     "display_name": "Jaylon Jones",
+     "draft_year": 2023,
+     "draft_overall_pick": 221,
+     "resid_z": 1.3322861292978927,
+     "indy_pct": 52.86885245901639,
+     "mv_comp": 0.08803024792315832
+    }
+   ],
+   "warriors": [
+    {
+     "display_name": "Maxwell Hairston",
+     "draft_year": 2025,
+     "draft_overall_pick": 30,
+     "resid_z": -1.6085338429909266,
+     "indy_pct": 94.26229508196722,
+     "mv_comp": 0.1464985292315146
+    },
+    {
+     "display_name": "Julius Brents",
+     "draft_year": 2023,
+     "draft_overall_pick": 44,
+     "resid_z": -1.5348955456049609,
+     "indy_pct": 83.60655737704919,
+     "mv_comp": 0.04485049350982612
+    }
+   ]
+  },
+  "OL": {
+   "gems": [
+    {
+     "display_name": "Matthew Jones",
+     "draft_year": 2024,
+     "draft_overall_pick": null,
+     "resid_z": 2.205823239890007,
+     "indy_pct": 19.902912621359224,
+     "mv_comp": -0.27236203590940516
+    },
+    {
+     "display_name": "Matt Lee",
+     "draft_year": 2024,
+     "draft_overall_pick": 237,
+     "resid_z": 2.06373373675826,
+     "indy_pct": 47.0873786407767,
+     "mv_comp": 0.5778695229966957
+    },
+    {
+     "display_name": "Sedrick Van Pran-Granger",
+     "draft_year": 2024,
+     "draft_overall_pick": 141,
+     "resid_z": 2.0550528452183117,
+     "indy_pct": 10.194174757281553,
+     "mv_comp": -0.2308464375964874
+    }
+   ],
+   "warriors": [
+    {
+     "display_name": "Blake Freeland",
+     "draft_year": 2023,
+     "draft_overall_pick": 106,
+     "resid_z": -1.8950307924728245,
+     "indy_pct": 87.37864077669903,
+     "mv_comp": -0.3206471555022963
+    },
+    {
+     "display_name": "Will Campbell",
+     "draft_year": 2025,
+     "draft_overall_pick": 4,
+     "resid_z": -1.8027594730597802,
+     "indy_pct": 83.98058252427184,
+     "mv_comp": 0.5626258946658862
+    }
+   ]
+  },
+  "DL": {
+   "gems": [
+    {
+     "display_name": "Jose Ramirez",
+     "draft_year": 2023,
+     "draft_overall_pick": 196,
+     "resid_z": 2.6428255052650647,
+     "indy_pct": 21.35922330097087,
+     "mv_comp": 0.08781763236377166
+    },
+    {
+     "display_name": "Lonnie Phelps",
+     "draft_year": 2023,
+     "draft_overall_pick": null,
+     "resid_z": 2.0434941077481006,
+     "indy_pct": 35.92233009708738,
+     "mv_comp": -0.2916062302953698
+    },
+    {
+     "display_name": "Javon Solomon",
+     "draft_year": 2024,
+     "draft_overall_pick": 168,
+     "resid_z": 1.698622932704748,
+     "indy_pct": 33.00970873786408,
+     "mv_comp": 0.5050815874021869
+    }
+   ],
+   "warriors": [
+    {
+     "display_name": "Marshawn Kneeland",
+     "draft_year": 2024,
+     "draft_overall_pick": 56,
+     "resid_z": -1.1100637351824552,
+     "indy_pct": 86.40776699029125,
+     "mv_comp": 0.40971873572164574
+    },
+    {
+     "display_name": "Cam Horsley",
+     "draft_year": 2025,
+     "draft_overall_pick": null,
+     "resid_z": -1.0196670632681242,
+     "indy_pct": 78.15533980582524,
+     "mv_comp": 0.8190601480840652
+    }
+   ]
+  }
+ },
+ "fig6": {
+  "getoff_r": -0.7498728994723116,
+  "getoff_n": 114,
+  "getoff_p": 8.013512826726528e-22
+ }
+}

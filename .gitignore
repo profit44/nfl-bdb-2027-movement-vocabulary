@@ -1,0 +1,6 @@
+.venv/
+data_work/
+scratch/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
