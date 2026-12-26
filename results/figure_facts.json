@@ -2,7 +2,10 @@
  "fig2": {
   "n_points": 235,
   "n_transferable": 27,
-  "n_indy_only": 36
+  "n_indy_only": 36,
+  "n_drill_signal": 36,
+  "n_trick_or_noise": 136,
+  "n_ci_above_0": 26
  },
  "fig3_players": [
   {
@@ -253,8 +256,18 @@
   }
  },
  "fig6": {
-  "getoff_r": -0.7498728994723116,
+  "getoff_r": -0.7498728994723117,
   "getoff_n": 114,
   "getoff_p": 8.013512826726528e-22
+ },
+ "scout_card": {
+  "n_ci_above_0": 26,
+  "by_pos": {
+   "WR": 7,
+   "TE": 3,
+   "DB": 2,
+   "OL": 0,
+   "DL": 14
+  }
  }
 }

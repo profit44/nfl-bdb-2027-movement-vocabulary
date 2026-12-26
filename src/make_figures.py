@@ -131,11 +131,13 @@ def fig2():
     ymin, ymax = min(-0.45, ys.min() - 0.05), max(0.66, ys.max() + 0.12)
     ax.set_xlim(xmin, xmax); ax.set_ylim(ymin, ymax)
     q = dict(fontsize=11, fontweight="bold", alpha=0.9)
-    ax.text(xmax - 0.01, ymax - 0.02, "TRANSFERABLE SKILL\nrepeatable and shows up on Sunday", ha="right", va="top", color=TEAL, **q)
-    ax.text(xmax - 0.01, ymin + 0.02, "INDY-ONLY TRAIT\nrepeatable, but does not show up in games", ha="right", va="bottom", color=NAVY, **q)
-    ax.text(xmin + 0.01, ymax - 0.02, "DRILL-SPECIFIC SIGNAL\npredicts games, disagrees with other drills", ha="left", va="top", color=GOLD, **q)
+    n_tr = int(((xs > xc) & (ys > yc)).sum()); n_io = int(((xs > xc) & (ys <= yc)).sum())
+    n_ds = int(((xs <= xc) & (ys > yc)).sum()); n_noise = int(((xs <= xc) & (ys <= yc)).sum())
+    ax.text(xmax - 0.01, ymax - 0.02, f"TRANSFERABLE SKILL  (n = {n_tr})\nrepeatable and shows up on Sunday", ha="right", va="top", color=TEAL, **q)
+    ax.text(xmax - 0.01, ymin + 0.02, f"INDY-ONLY TRAIT  (n = {n_io})\nrepeatable, but does not show up in games", ha="right", va="bottom", color=NAVY, **q)
+    ax.text(xmin + 0.01, ymax - 0.02, f"DRILL-SPECIFIC SIGNAL  (n = {n_ds})\npredicts games, disagrees with other drills", ha="left", va="top", color=GOLD, **q)
     ymax = max(ymax, 0.62)
-    ax.text(xmin + 0.01, ymin + 0.02, "DRILL-SPECIFIC TRICK / NOISE", ha="left", va="bottom", color=RED, **q)
+    ax.text(xmin + 0.01, ymin + 0.02, f"DRILL-SPECIFIC TRICK / NOISE  (n = {n_noise})", ha="left", va="bottom", color=RED, **q)
     # label the strongest transferable points and the strongest consistent-but-null points
     tr = dt.filter((pl.col("cons_r") > xc) & (pl.col("transfer_r") > yc)).sort("transfer_r", descending=True).head(4)
     io = dt.filter((pl.col("cons_r") > 0.5) & (pl.col("transfer_r").abs() < 0.1)).sort("cons_r", descending=True).head(2)
@@ -153,8 +155,9 @@ def fig2():
     ax.set_ylabel("Game carry-over  (r with same primitive in NFL snaps)")
     ax.legend(title=None, frameon=False, loc="upper center", ncol=5, bbox_to_anchor=(0.5, -0.08), fontsize=9.5)
     ax.grid(color=GRID, lw=0.6); ax.set_axisbelow(True)
-    n_tr = int(((xs > xc) & (ys > yc)).sum()); n_io = int(((xs > xc) & (ys <= yc)).sum())
-    return save(fig, "fig2_reliability_vs_transfer.png"), dict(n_points=dt.height, n_transferable=n_tr, n_indy_only=n_io)
+    return save(fig, "fig2_reliability_vs_transfer.png"), dict(n_points=dt.height, n_transferable=n_tr, n_indy_only=n_io,
+                                       n_drill_signal=n_ds, n_trick_or_noise=n_noise,
+                                       n_ci_above_0=int((dt["transfer_lo"] > 0).sum()))
 
 
 # ------------------------------------------------------------------------------------------------ Figure 3
@@ -256,7 +259,8 @@ def fig4():
                 if r["hi"] > X1:
                     ax.scatter(X1, y + off, marker=">", s=30, color=c)
                 ax.scatter(min(max(r["delta"], X0), X1), y + off, marker=mk, s=60, color=c, zorder=3, edgecolor="white")
-                ax.text(1.02, y + off, f"{'2025 test' if test == 'cross_class' else '5-fold CV'}: {r['r2_base']:+.2f} -> {r['r2_mv']:+.2f}  (n={r['n_test']})",
+                clip = f"  CI [{r['lo']:+.2f}, {r['hi']:+.2f}]" if (r["lo"] < X0 or r["hi"] > X1) else ""
+                ax.text(1.02, y + off, f"{'2025 test' if test == 'cross_class' else '5-fold CV'}: {r['r2_base']:+.2f} -> {r['r2_mv']:+.2f}  (n={r['n_test']}){clip}",
                         fontsize=7.8, va="center", color=MUTED, transform=ax.get_yaxis_transform())
             yl.append(f"{OUTCOME_LABEL[o]}\nvs {'stopwatch + size' if base == 'A' else '+ draft slot'}")
             y += 1
@@ -395,6 +399,50 @@ def fig6():
     return save(fig, "fig6_data_audit_traps.png"), dict(getoff_r=float(r[0]), getoff_n=int(d.height), getoff_p=float(r[1]))
 
 
+# ------------------------------------------------------------------------------------------------ Scout drill card
+def drill_name(d):
+    return d.replace("_", " ").title().replace("Ol ", "OL ")
+
+
+def scout_card():
+    """Coach-facing table: every drill x primitive whose game carry-over 95% CI is above 0, split by cross-drill agreement."""
+    dt = L("drill_transfer")
+    rows = []
+    for pos in POSITIONS:
+        d = dt.filter(pl.col("position") == pos)
+        c = d.filter(pl.col("transfer_lo") > 0).sort("transfer_r", descending=True)
+        for r in c.iter_rows(named=True):
+            kind = "transferable skill (agrees with other drills)" if r["cons_r"] > 0.3 else "drill-specific signal (disagrees with other drills)"
+            rows.append(dict(position=pos, primitive=SKILL_LABEL[r["skill"]], drill=drill_name(r["drill"]), type=kind,
+                             consistency=round(r["cons_r"], 2), carry_over=round(r["transfer_r"], 2),
+                             ci_lo=round(r["transfer_lo"], 2), ci_hi=round(r["transfer_hi"], 2), n=int(r["transfer_n"]),
+                             drill_primitive_tested=d.height))
+    card = pl.DataFrame(rows) if rows else pl.DataFrame()
+    card.write_csv(OUT / "scout_drill_card.csv")
+    lines = ["# Scout drill card: Combine drill x primitive combinations whose game carry-over 95% CI is above 0", "",
+             "Generated by src/make_figures.py from results/drill_transfer.csv. Consistency = r with the same primitive in the player's other drills; "
+             "carry-over = r with the same primitive in NFL snaps (raw, not size-adjusted). Drill-level results are exploratory: they are not FDR-corrected.", ""]
+    for pos in POSITIONS:
+        d = dt.filter(pl.col("position") == pos)
+        sub = [r for r in rows if r["position"] == pos]
+        lines.append(f"## {pos}: {len(sub)} of {d.height} drill x primitive combinations have a carry-over CI above 0")
+        lines.append("")
+        if not sub:
+            best = d.sort("transfer_r", descending=True).row(0, named=True)
+            lines.append(f"None. Strongest carry-over: {SKILL_LABEL[best['skill']]} in {drill_name(best['drill'])}, "
+                         f"r = {best['transfer_r']:+.2f} [{best['transfer_lo']:+.2f}, {best['transfer_hi']:+.2f}], n = {best['transfer_n']}.")
+            lines.append("")
+            continue
+        lines.append("| Primitive | Drill | Type | Consistency | Carry-over [95% CI] | n |")
+        lines.append("|---|---|---|---|---|---|")
+        for r in sub:
+            t = "transferable skill" if r["consistency"] > 0.3 else "drill-specific signal"
+            lines.append(f"| {r['primitive']} | {r['drill']} | {t} | {r['consistency']:.2f} | {r['carry_over']:+.2f} [{r['ci_lo']:+.2f}, {r['ci_hi']:+.2f}] | {r['n']} |")
+        lines.append("")
+    (OUT / "scout_drill_card.md").write_text("\n".join(lines))
+    return dict(n_ci_above_0=len(rows), by_pos={pos: sum(r["position"] == pos for r in rows) for pos in POSITIONS})
+
+
 def main():
     res = {}
     fig1()
@@ -403,6 +451,7 @@ def main():
     fig4()
     _, res["fig5_picks"] = fig5()
     _, res["fig6"] = fig6()
+    res["scout_card"] = scout_card()
     json.dump(res, open(OUT / "figure_facts.json", "w"), indent=1, default=str)
     return res
 
